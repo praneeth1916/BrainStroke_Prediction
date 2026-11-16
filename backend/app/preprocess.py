@@ -109,7 +109,6 @@
 import json
 import os
 from io import BytesIO
-import hashlib
 
 import numpy as np
 from PIL import Image
@@ -130,42 +129,20 @@ with open(CONFIG_PATH, "r", encoding="utf-8") as config_file:
     config = json.load(config_file)
 
 IMAGE_SIZE = tuple(config["image_size"])
+RESIZE_METHOD = getattr(
+    Image.Resampling,
+    config["resize_method"].upper(),
+)
 
 
 def process_image(image_bytes: bytes) -> np.ndarray:
-
-    print("=" * 80)
-    print("PREPROCESS.PY - NEW VERSION IS RUNNING")
-    print("=" * 80)
-
-    print("Preprocess file:")
-    print(os.path.abspath(__file__))
-
-    print("Image size configuration:")
-    print(IMAGE_SIZE)
-
-    print("Received bytes:")
-    print(len(image_bytes))
-
-    # Decode using PIL
     image = Image.open(
         BytesIO(image_bytes)
     )
-
-    print("Original PIL size:")
-    print(image.size)
-
-    print("Original PIL mode:")
-    print(image.mode)
-
-    # EXACTLY reproduce Colab:
-    # color_mode="rgb"
     image = image.convert("RGB")
-
-    # Colab load_img() defaults to nearest interpolation
     image = image.resize(
         IMAGE_SIZE,
-        Image.Resampling.NEAREST
+        RESIZE_METHOD,
     )
 
     img_array = np.asarray(
@@ -175,17 +152,7 @@ def process_image(image_bytes: bytes) -> np.ndarray:
 
     img_array = np.expand_dims(
         img_array,
-        axis=0
+        axis=0,
     )
-
-    print("FINAL PREPROCESSED INPUT")
-    print("Shape:", img_array.shape)
-    print("Dtype:", img_array.dtype)
-    print("Min:", float(img_array.min()))
-    print("Max:", float(img_array.max()))
-    print("Mean:", float(img_array.mean()))
-    print("Std:", float(img_array.std()))
-
-    print("=" * 80)
 
     return img_array

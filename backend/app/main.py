@@ -212,12 +212,12 @@ def init_db() -> None:
         connection.execute(
             "INSERT OR IGNORE INTO model_versions (model_name, version, metadata) VALUES (?, ?, ?)",
             (
-                "EfficientNetB3",
+                config["model_name"],
                 config["version"],
                 json.dumps({
-                    "backbone": "EfficientNetB3",
+                    "backbone": config["backbone"],
                     "input_size": config["image_size"],
-                    "training_reference": "PK_demo",
+                    "training_reference": "Hard-example model package",
                     "research_note": "This model is intended for research and screening support, not clinical diagnosis.",
                 }),
             ),
@@ -544,7 +544,7 @@ async def make_prediction(file: UploadFile = File(...), current_user: dict = Dep
             "normal_probability": normal_probability,
             "risk_level": risk_level,
             "prediction": prediction_label,
-            "model_name": "EfficientNetB3",
+            "model_name": config["model_name"],
             "model_version": config["version"],
             "disclaimer": "This is a research/screening tool and not a clinical diagnosis.",
             "file_type": "PDF" if content_type == "application/pdf" else "Image",
@@ -567,7 +567,7 @@ async def make_prediction(file: UploadFile = File(...), current_user: dict = Dep
                     normal_probability,
                     prediction_label,
                     risk_level,
-                    "EfficientNetB3",
+                    config["model_name"],
                     config["version"],
                 ),
             )
@@ -702,7 +702,7 @@ def get_model_details():
     return {
         "model_name": config["model_name"],
         "version": config["version"],
-        "backbone": "EfficientNetB3",
+        "backbone": config["backbone"],
         "input_size": config["image_size"],
         "output": config["classes"],
         "threshold": config["threshold"],

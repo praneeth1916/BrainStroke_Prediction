@@ -172,12 +172,15 @@ h2 { line-height: 1.2; }
 }
 .primary-btn:disabled { opacity: 0.58; cursor: not-allowed; transform: none; }
 .secondary-btn { background: transparent; }
+.history-back-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.secondary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.prediction-navigation { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
 .primary-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 7px 16px color-mix(in srgb, var(--primary) 25%, transparent);
 }
-.primary-btn:active:not(:disabled), .secondary-btn:active, .ghost-btn:active, .theme-toggle:active, .chip:active { transform: translateY(0) scale(0.98); }
-.secondary-btn:hover, .ghost-btn:hover, .theme-toggle:hover, .chip:hover {
+.primary-btn:active:not(:disabled), .secondary-btn:active:not(:disabled), .ghost-btn:active, .theme-toggle:active, .chip:active { transform: translateY(0) scale(0.98); }
+.secondary-btn:hover:not(:disabled), .ghost-btn:hover, .theme-toggle:hover, .chip:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
   background: var(--primary-soft);

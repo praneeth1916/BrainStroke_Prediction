@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { apiFetch, getPredictionImageUrl } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 import { AppShell } from "@/components/AppShell";
 
 type PredictionRow = {
@@ -73,7 +73,6 @@ export default function HistoryPage() {
                   <td>
                     <div className="inline-actions">
                       <Link href={`/history/${row.id}`}>View</Link>
-                      <a href={`/reports/${row.id}`} target="_blank" rel="noreferrer">Report</a>
                     </div>
                   </td>
                 </tr>
