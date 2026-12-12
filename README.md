@@ -1,4 +1,4 @@
-# FAST V8 - Brain Stroke CT Classification Platform
+# Brain Stroke CT Classification Platform
 
 This repository contains a FastAPI inference backend and a Next.js frontend.
 
