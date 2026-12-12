@@ -1,4 +1,4 @@
-# Brain Stroke CT Classification Platform
+# A Hybrid Deep Learning Model For Early Detection And Severity Prediction Of Brain Stroke
 
 This repository contains a FastAPI inference backend and a Next.js frontend.
 
